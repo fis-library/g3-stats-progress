@@ -9,8 +9,8 @@ https://docs.djangoproject.com/en/6.1/topics/settings/
 For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
-import os
 from pathlib import Path
+
 from decouple import config
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -32,23 +32,17 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
-    'statsprogress.apps.MongoAdminConfig',
-    'statsprogress.apps.MongoAuthConfig',
-    'statsprogress.apps.MongoContentTypesConfig',
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'django_mongodb_backend',
+    'rest_framework',
 ]
 
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
-    'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
-    'django.middleware.csrf.CsrfViewMiddleware',
-    'django.contrib.auth.middleware.AuthenticationMiddleware',
-    'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
@@ -66,17 +60,17 @@ DATABASES = {
     'default': {
         'ENGINE': 'django_mongodb_backend',
         'NAME': config("DB_NAME"),
-        'DB_ROOT_USERNAME': config("DB_ROOT_USERNAME"),
-        'DB_ROOT_PASSWORD': config("DB_ROOT_PASSWORD"),
+        'USER': config("DB_ROOT_USERNAME"),
+        'PASSWORD': config("DB_ROOT_PASSWORD"),
         'HOST': config("DB_HOST"),
-        'PORT': 27017
+        'PORT': 27017,
+        'OPTIONS': {
+            'authSource': 'admin',
+        },
     }
 }
 
 MIGRATION_MODULES = {
-    'admin': 'mongo_migrations.admin',
-    'auth': 'mongo_migrations.auth',
-    'contenttypes': 'mongo_migrations.contenttypes',
 }
 
 
