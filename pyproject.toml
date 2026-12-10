@@ -10,3 +10,6 @@ dependencies = [
     "gunicorn>=27.0.1",
     "python-decouple>=3.8",
 ]
+
+[tool.setuptools]
+py-modules = []
