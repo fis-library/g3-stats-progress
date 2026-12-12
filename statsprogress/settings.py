@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     'django_mongodb_backend',
     'django_mongodb_extensions',
     'rest_framework',
+    'drf_spectacular',
     'src.stats',
     'src.progress'
 ]
@@ -51,7 +52,18 @@ MIDDLEWARE = [
 
 ROOT_URLCONF = 'statsprogress.urls'
 
-TEMPLATES = []
+TEMPLATES = [
+    {
+        'BACKEND': 'django.template.backends.django.DjangoTemplates',
+        'DIRS': [],
+        'APP_DIRS': True,  # <-- Must be True to load templates from installed apps
+        'OPTIONS': {
+            'context_processors': [
+                'django.template.context_processors.request',
+            ],
+        },
+    },
+]
 
 WSGI_APPLICATION = 'statsprogress.wsgi.application'
 
@@ -122,4 +134,14 @@ MAILERS = {
     'default': {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
+}
+
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': [],
+    'DEFAULT_PERMISSION_CLASSES': [],
+    'UNAUTHENTICATED_USER': None,
+    'DEFAULT_RENDERER_CLASSES': [
+        'rest_framework.renderers.JSONRenderer',
+    ],
+    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
 }
