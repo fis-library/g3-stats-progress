@@ -1,10 +1,12 @@
 import json
 
 from rest_framework.request import Request
+from rest_framework.status import HTTP_204_NO_CONTENT
 from rest_framework.views import APIView, Response
 
 from src.common.utils import DATA_DIR
 
+#TODO Autentication and logic
 
 class ProgressView(APIView):
 
@@ -15,7 +17,6 @@ class ProgressView(APIView):
             self.books = json.load(archivo)
 
     def get(self, request):
-        #TODO Autentication
         
         return Response(self.books)
 
@@ -32,3 +33,26 @@ class ProgressView(APIView):
         }
         
         return Response(data= mock_progress)
+
+
+class DetailProgressView(APIView):
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        self.book = None
+        with open(DATA_DIR / "progress.json", mode="r", encoding="utf-8") as archivo:
+            self.book = json.load(archivo)[0]
+    
+    def get(self, request: Request, progress_id: str):
+        return Response(self.book)
+
+    def patch(self, request: Request, progress_id:str):
+
+        book = self.book
+        book["currentPage"] = request.data.get("currentPage")
+        
+        return Response(book)
+
+    def delete(self, request: Request, progress_id):
+
+        return Response(status=HTTP_204_NO_CONTENT)
+
