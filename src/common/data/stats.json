@@ -1,0 +1,73 @@
+{
+  "general": {
+    "readBooks": 15,
+    "readPages": 2562,
+    "inProgress": 2,
+    "meanProgress": 42.3,
+    "readingTime": 169,
+    "readingSpeed": 15,
+    "top5ReadGenres": {
+      "romance": 7,
+      "mistery": 3,
+      "science-fiction": 2,
+      "fantasy": 2,
+      "adventure": 2
+    },
+    "mostReadAuthor": {
+      "name": "Author",
+      "readBooks": 3
+    },
+    "booksPerYear": {
+      "2025": 7,
+      "2026": 8
+    }
+  },
+  "year": {
+    "readBooks": 8,
+    "readPages": 1528,
+    "readingTime": 101,
+    "readingSpeed": 16,
+    "top5ReadGenres": {
+      "romance": 3,
+      "mistery": 2,
+      "science-fiction": 1,
+      "fantasy": 1,
+      "adventure": 1
+    },
+    "mostReadAuthor": {
+      "name": "AuthorN",
+      "readBooks": 2
+    },
+    "pagerPerMonth": {
+      "january": 180,
+      "february": 210,
+      "march": 105,
+      "april": 134,
+      "may": 77,
+      "june": 110,
+      "july": 230,
+      "august": 215,
+      "september": 190,
+      "october": 182,
+      "november": 110,
+      "december": 40
+    }
+  },
+  "month": {
+    "readBooks": 0,
+    "readPages": 40,
+    "readingTime": 3,
+    "readingSpeed": 13,
+    "top5ReadGenres": {
+      "romance": 0,
+      "mistery": 0,
+      "science-fiction": 0,
+      "fantasy": 0,
+      "adventure": 0
+    },
+    "mostReadAuthor": {
+      "name": "AuthorN",
+      "readBooks": 0
+    }
+  }
+}

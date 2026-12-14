@@ -4,11 +4,11 @@
     "userId": "user_001",
     "bookInfo": {
       "bookId": "book_001",
-      "titulo": "Rius y Mondongo",
-      "autor": "RiusPlay y Mondongo",
-      "año": 2022,
-      "portada": "enlace",
-      "generos": [],
+      "title": "Rius y Mondongo",
+      "author": "RiusPlay y Mondongo",
+      "year": 2022,
+      "cover": "enlace",
+      "cover": [],
       "totalPages": 192
     },
     "currentPage": 45,
@@ -21,11 +21,11 @@
     "userId": "user_001",
     "bookInfo": {
       "bookId": "book_003",
-      "titulo": "Mondongo",
-      "autor": "Facundo de Falco, Kevin Power, Rodolfo Enrique Fogwill",
-      "año": 2008,
-      "portada": "enlace",
-      "generos": ["Mondongo (Group of artists)", "Mixed media painting"],
+      "title": "Mondongo",
+      "author": "Facundo de Falco, Kevin Power, Rodolfo Enrique Fogwill",
+      "year": 2008,
+      "cover": "enlace",
+      "genres": ["Mondongo (Group of artists)", "Mixed media painting"],
       "totalPages": 160
     },
     "currentPage": 160,
@@ -38,11 +38,11 @@
     "userId": "user_002",
     "bookInfo": {
       "bookId": "book_004",
-      "titulo": "Arrabal amargo",
-      "autor": "Vicente Yambot",
-      "año": 2000,
-      "portada": "enlace",
-      "generos": [],
+      "title": "Arrabal amargo",
+      "author": "Vicente Yambot",
+      "year": 2000,
+      "cover": "enlace",
+      "genres": [],
       "totalPages": 219
     },
     "currentPage": 87,
@@ -55,11 +55,11 @@
     "userId": "user_002",
     "bookInfo": {
       "bookId": "book_002",
-      "titulo": "Rius y Mondongo un visitante inesperado",
-      "autor": "No disponible",
-      "año": 2022,
-      "portada": "enlace",
-      "generos": [],
+      "title": "Rius y Mondongo un visitante inesperado",
+      "author": "No disponible",
+      "year": 2022,
+      "cover": "enlace",
+      "genres": [],
       "totalPages": null
     },
     "currentPage": 0,
@@ -72,15 +72,11 @@
     "userId": "user_003",
     "bookInfo": {
       "bookId": "book_005",
-      "titulo": "Mondongo",
-      "autor": "Muḥammad Yūsuf",
-      "año": 2012,
-      "portada": "enlace",
-      "generos": [
-        "Mondongo (Group of artists)",
-        "Exhibitions",
-        "Argentine Art"
-      ],
+      "title": "Mondongo",
+      "author": "Muḥammad Yūsuf",
+      "year": 2012,
+      "cover": "enlace",
+      "genres": ["Mondongo (Group of artists)", "Exhibitions", "Argentine Art"],
       "totalPages": null
     },
     "currentPage": 35,
@@ -93,11 +89,11 @@
     "userId": "user_003",
     "bookInfo": {
       "bookId": "book_006",
-      "titulo": "Mondongo",
-      "autor": "Daniel Maman Fine Art",
-      "año": 2004,
-      "portada": "enlace",
-      "generos": [
+      "title": "Mondongo",
+      "author": "Daniel Maman Fine Art",
+      "year": 2004,
+      "cover": "enlace",
+      "genres": [
         "Mondongo (Group of artists)",
         "Exhibitions",
         "Mixed media painting"
@@ -114,11 +110,11 @@
     "userId": "user_004",
     "bookInfo": {
       "bookId": "book_007",
-      "titulo": "Mondongo [Hardcover]",
-      "autor": "Cecilia Pavon",
-      "año": 2020,
-      "portada": "enlace",
-      "generos": ["Art"],
+      "title": "Mondongo [Hardcover]",
+      "author": "Cecilia Pavon",
+      "year": 2020,
+      "cover": "enlace",
+      "genres": ["Art"],
       "totalPages": null
     },
     "currentPage": 0,
@@ -131,11 +127,11 @@
     "userId": "user_004",
     "bookInfo": {
       "bookId": "book_008",
-      "titulo": "Hoy Mondongo",
-      "autor": "Michael S. O'Brien",
-      "año": 2020,
-      "portada": "enlace",
-      "generos": [],
+      "title": "Hoy Mondongo",
+      "author": "Michael S. O'Brien",
+      "year": 2020,
+      "cover": "enlace",
+      "genres": [],
       "totalPages": 999
     },
     "currentPage": 420,
@@ -148,11 +144,11 @@
     "userId": "user_005",
     "bookInfo": {
       "bookId": "book_009",
-      "titulo": "Rius y Mondongo",
-      "autor": "RiusPlay RiusPlay, Mondongo Mondongo",
-      "año": 2022,
-      "portada": "enlace",
-      "generos": [],
+      "title": "Rius y Mondongo",
+      "author": "RiusPlay RiusPlay, Mondongo Mondongo",
+      "year": 2022,
+      "cover": "enlace",
+      "genres": [],
       "totalPages": null
     },
     "currentPage": 0,
@@ -165,11 +161,11 @@
     "userId": "user_005",
     "bookInfo": {
       "bookId": "book_010",
-      "titulo": "Rius y Mondongo",
-      "autor": "RiusPlay y Mondongo",
-      "año": 2022,
-      "portada": "enlace",
-      "generos": [],
+      "title": "Rius y Mondongo",
+      "author": "RiusPlay y Mondongo",
+      "year": 2022,
+      "cover": "enlace",
+      "genres": [],
       "totalPages": 192
     },
     "currentPage": 192,
