@@ -1,7 +1,8 @@
 import json
 
+from drf_spectacular.utils import extend_schema
 from rest_framework.request import Request
-from rest_framework.status import HTTP_204_NO_CONTENT
+from rest_framework.status import HTTP_201_CREATED, HTTP_204_NO_CONTENT
 from rest_framework.views import APIView, Response
 
 from src.common.utils import DATA_DIR
@@ -19,7 +20,8 @@ class ProgressView(APIView):
     def get(self, request):
         
         return Response(self.books)
-
+    
+    @extend_schema(responses={201: dict})
     def post(self, request: Request):
 
         mock_progress =   {
@@ -32,7 +34,7 @@ class ProgressView(APIView):
             "completedAt": None
         }
         
-        return Response(data= mock_progress)
+        return Response(data= mock_progress, status=HTTP_201_CREATED)
 
 
 class DetailProgressView(APIView):
