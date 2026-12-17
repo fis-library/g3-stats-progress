@@ -15,17 +15,22 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.urls import include, path
-from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
+from drf_spectacular.views import (
+    SpectacularAPIView,
+    SpectacularJSONAPIView,
+    SpectacularSwaggerView,
+)
 
 api_patterns = [
-    path('stats-progress/schema', SpectacularAPIView.as_view(), name='schema'),
-    path('stats-progress/swagger/', SpectacularSwaggerView.as_view(url_name='schema'), name='swagger-ui'),
+    path('schema', SpectacularAPIView.as_view(), name='schema'),
+    path('docs/', SpectacularSwaggerView.as_view(url_name='schema'), name='swagger-ui'),
+    path('openapi.json/', SpectacularJSONAPIView.as_view(), name='openapi-json'),
     path('', include('src.stats.urls')),
     path('', include('src.progress.urls')),
     path('', include('src.common.urls')),
 ]
 
 urlpatterns = [
-    path('api/v1/', include(api_patterns)),
+    path('api/v1/stats-progress/', include(api_patterns)),
 
 ]
