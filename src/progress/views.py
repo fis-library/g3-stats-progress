@@ -6,6 +6,7 @@ from rest_framework.status import HTTP_201_CREATED, HTTP_204_NO_CONTENT
 from rest_framework.views import APIView, Response
 
 from src.common.utils import DATA_DIR
+from src.progress.services import ProgressService
 
 #TODO Autentication and logic
 
@@ -40,19 +41,19 @@ class ProgressView(APIView):
 class DetailProgressView(APIView):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
-        self.book = None
+        self.progress = None
+        self.progress_service = ProgressService()
         with open(DATA_DIR / "progress.json", mode="r", encoding="utf-8") as archivo:
-            self.book = json.load(archivo)[0]
+            self.progress = json.load(archivo)[0]
     
     def get(self, request: Request, progress_id: str):
-        return Response(self.book)
+        return Response(self.progress)
 
     def patch(self, request: Request, progress_id:str):
 
-        book = self.book
-        book["currentPage"] = request.data.get("currentPage")
+        progress = self.progress_service.update_progress(request.data.get("currentPage"), progress_id) 
         
-        return Response(book)
+        return Response(progress)
 
     def delete(self, request: Request, progress_id):
 
