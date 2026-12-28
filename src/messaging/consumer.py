@@ -7,7 +7,7 @@ from kombu.message import Message
 from kombu.mixins import ConsumerMixin
 
 from src.messaging.broker import events_exchange
-from src.messaging.envelope import Envelop
+from src.messaging.envelope import Envelope
 from src.messaging.models import ProcessedMessage
 from src.progress.handlers import HANDLERS as PROGRESS_HANDLERS
 
@@ -32,7 +32,7 @@ queue = Queue(
     },
 )
 
-def distribute(msg:Envelop) -> None:
+def distribute(msg:Envelope) -> None:
     processed = ProcessedMessage.objects.filter(message_id=msg.id).exists()
     print("Distributing")
 
@@ -65,9 +65,8 @@ class EventsBroker(ConsumerMixin):
 
     def process(self, body, msg: Message) -> None:
         close_old_connections()
-        print("AAAAAAAAAAA")
         try:
-            distribute(Envelop.from_dict(body))
+            distribute(Envelope.from_dict(body))
         except Exception as e:
             log.exception(body)
             msg.reject()

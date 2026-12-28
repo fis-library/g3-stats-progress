@@ -10,7 +10,7 @@ def current_datetime() -> str:
     return datetime.now(UTC).isoformat()
 
 @dataclass(frozen=True)
-class Envelop:
+class Envelope:
     type: str
     data: dict
     id: str = field(default_factory=generate_id)
