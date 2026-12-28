@@ -40,7 +40,8 @@ INSTALLED_APPS = [
     'rest_framework',
     'drf_spectacular',
     'src.stats',
-    'src.progress'
+    'src.progress',
+    'src.messaging'
 ]
 
 
@@ -88,6 +89,7 @@ DATABASES = {
 MIGRATION_MODULES = {
 }
 
+DEFAULT_AUTO_FIELD = 'django_mongodb_backend.fields.ObjectIdAutoField'
 
 
 # Password validation
