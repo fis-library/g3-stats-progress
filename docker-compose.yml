@@ -15,8 +15,8 @@ services:
 
     volumes:
       - mongo_data:/data/db
-      # Opcional: scripts .js o .sh que se ejecutan solo la primera vez
-      # - ./init:/docker-entrypoint-initdb.d:ro
+      - ./entrypoint.sh:/scripts/entrypoint.sh:ro
+    entrypoint: ["bash", "/scripts/entrypoint.sh"]
     healthcheck:
       test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
       interval: 10s

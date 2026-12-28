@@ -28,6 +28,7 @@ DEBUG = config("DEBUG")
 
 ALLOWED_HOSTS = config('ALLOWED_HOSTS', cast=Csv())
 
+RABBITMQ_URL = config('RABBITMQ_URL')
 
 # Application definition
 
@@ -82,6 +83,7 @@ DATABASES = {
         'PORT': 27017,
         'OPTIONS': {
             'authSource': 'admin',
+            'directConnection': config("DB_HOST") == 'localhost'
         },
     }
 }
