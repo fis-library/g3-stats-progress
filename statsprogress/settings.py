@@ -21,13 +21,13 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-*(c=w*x$$1*%88n$x#t8my+=%d8y-^5u%&ietj=%=-7d-72hax'
-
+SECRET_KEY = config('DJANGO_SECRET_KEY', default='django-insecure-*(c=w*x$$1*%88n$x#t8my+=%d8y-^5u%&ietj=%=-7d-72hax')
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = config("DEBUG")
+DEBUG = config("DJANGO_DEBUG", cast=bool)
 
-ALLOWED_HOSTS = config('ALLOWED_HOSTS', cast=Csv())
+ALLOWED_HOSTS = config('DJANGO_ALLOWED_HOSTS', cast=Csv())
 
+RABBITMQ_URL = config('RABBITMQ_URL', default="amqp://test:test@broker:5672/")
 
 # Application definition
 
@@ -40,7 +40,8 @@ INSTALLED_APPS = [
     'rest_framework',
     'drf_spectacular',
     'src.stats',
-    'src.progress'
+    'src.progress',
+    'src.messaging'
 ]
 
 
@@ -74,13 +75,10 @@ WSGI_APPLICATION = 'statsprogress.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django_mongodb_backend',
-        'NAME': config("DB_NAME"),
-        'USER': config("DB_ROOT_USERNAME"),
-        'PASSWORD': config("DB_ROOT_PASSWORD"),
-        'HOST': config("DB_HOST"),
-        'PORT': 27017,
+        'NAME': config("MONGODB_DB_NAME"),
+        'HOST':config('MONGODB_URI'),
         'OPTIONS': {
-            'authSource': 'admin',
+            'directConnection': config("STATS_PROGRESS_DB_HOST", default="localhost") == 'localhost'
         },
     }
 }
@@ -88,6 +86,7 @@ DATABASES = {
 MIGRATION_MODULES = {
 }
 
+DEFAULT_AUTO_FIELD = 'django_mongodb_backend.fields.ObjectIdAutoField'
 
 
 # Password validation
