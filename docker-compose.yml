@@ -16,6 +16,8 @@ services:
     volumes:
       - mongo_data:/data/db
       - ./entrypoint.sh:/scripts/entrypoint.sh:ro
+    networks:
+      - buks_net
     entrypoint: ["bash", "/scripts/entrypoint.sh"]
     healthcheck:
       test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
@@ -36,6 +38,23 @@ services:
       DATABASE_PASSWORD: ${DB_ROOT_PASSWORD}
     env_file:
       - .env
+    networks:
+      - buks_net
+
+  rabbitmq_worker:
+    build: .
+    command: python manage.py consume
+    restart: unless-stopped
+    env_file: .env
+    depends_on:
+      - app
+    networks:
+      - buks_net
 
 volumes:
   mongo_data:
+
+networks:
+  buks_net:
+    name: buks_net
+    external: true

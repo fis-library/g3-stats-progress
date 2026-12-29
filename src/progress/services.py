@@ -1,8 +1,6 @@
 import json
 import logging
 
-from rest_framework.request import Request
-
 from src.common.utils import DATA_DIR
 from src.messaging.envelope import Envelope
 from src.messaging.publisher import publish
