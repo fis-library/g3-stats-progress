@@ -12,12 +12,12 @@ permissions:
 
 jobs:
   ci:
-    uses: fis-library/ci/.github/workflows/node-service.yml@main
+    uses: fis-library/ci/.github/workflows/django-service.yml@main
     with:
       push-image: ${{ github.event_name == 'push' }}
-      health-url: http://localhost:8000/api/v1/stats-progress/health
-      in-process-command: ""
-      out-of-process-command: ""
-      lint-command: ""
       mongo-version: 8
       python-version: 3.13
+      in-process-command: ""
+      out-of-process-command: ""
+      health-url: http://localhost:8000/api/v1/stats-progress/health
+      lint-command: ""
