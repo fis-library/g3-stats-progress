@@ -27,7 +27,7 @@ DEBUG = config("DJANGO_DEBUG", cast=bool)
 
 ALLOWED_HOSTS = config('DJANGO_ALLOWED_HOSTS', cast=Csv())
 
-RABBITMQ_URL = config('RABBITMQ_URL')
+RABBITMQ_URL = config('RABBITMQ_URL', default="amqp://test:test@broker:5672/")
 
 # Application definition
 
