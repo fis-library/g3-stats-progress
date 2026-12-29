@@ -5,14 +5,11 @@ services:
     image: mongo:8
     restart: always
     environment:
-      MONGO_INITDB_DATABASE: ${DB_NAME}
-      MONGO_INITDB_ROOT_USERNAME: ${DB_ROOT_USERNAME}
-      MONGO_INITDB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MONGO_INITDB_DATABASE: ${MONGODB_DB_NAME}
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_INITDB_ROOT_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_INITDB_ROOT_PASSWORD}
     ports:
       - "27017:27017"
-    env_file:
-      - .env
-
     volumes:
       - mongo_data:/data/db
       - ./entrypoint.sh:/scripts/entrypoint.sh:ro
@@ -30,12 +27,8 @@ services:
     ports:
       - "8000:8000"
     depends_on:
-      - db
-    environment:
-      DEBUG: ${DEBUG}
-      DATABASE_NAME: ${DB_NAME}
-      DATABASE_USERNAME: ${DB_ROOT_USERNAME}
-      DATABASE_PASSWORD: ${DB_ROOT_PASSWORD}
+      db:
+        condition: service_healthy
     env_file:
       - .env
     networks:
