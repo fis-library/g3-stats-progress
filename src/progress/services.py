@@ -24,7 +24,7 @@ class ProgressService:
         progress["completedAt"] = datetime.now(UTC).isoformat(timespec="milliseconds").replace("+00:00", "Z")
 
         if progress["currentPage"] == progress["bookInfo"]["totalPages"]:
-            publish(Envelope(type="stats-progress.progress.finished",
+            publish(Envelope(type="stats-progress.progress.completed",
                              data={"userId": "example-id" ,"bookId": progress["bookInfo"]["bookId"], "completedAt": progress["completedAt"]}))
 
         return progress
