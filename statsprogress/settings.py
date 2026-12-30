@@ -27,6 +27,12 @@ DEBUG = config("DJANGO_DEBUG", cast=bool)
 
 ALLOWED_HOSTS = config('DJANGO_ALLOWED_HOSTS', cast=Csv())
 
+# JWT de Auth (docs/infrastructure/jwt-guide.md).
+# Si falta ENV se asume producción: así nunca se acepta el token de prueba por descuido.
+JWT_PUBLIC_KEY = config('JWT_PUBLIC_KEY', default='').replace('\\n', '\n').strip()
+JWT_JWKS_URL = config('JWT_JWKS_URL', default='')
+ALLOW_DUMMY_TOKEN = config('ENV', default='prod') in ('local', 'ci')
+
 RABBITMQ_URL = config('RABBITMQ_URL', default="amqp://test:test@broker:5672/")
 
 # Application definition
@@ -136,11 +142,20 @@ MAILERS = {
 }
 
 REST_FRAMEWORK = {
-    'DEFAULT_AUTHENTICATION_CLASSES': [],
-    'DEFAULT_PERMISSION_CLASSES': [],
+    'DEFAULT_AUTHENTICATION_CLASSES': ['src.common.authentication.BearerAuthentication'],
+    'DEFAULT_PERMISSION_CLASSES': ['rest_framework.permissions.IsAuthenticated'],
     'UNAUTHENTICATED_USER': None,
+    'UNAUTHENTICATED_TOKEN': None,
+    'EXCEPTION_HANDLER': 'src.common.errors.exception_handler',
     'DEFAULT_RENDERER_CLASSES': [
         'rest_framework.renderers.JSONRenderer',
     ],
     'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
+}
+
+SPECTACULAR_SETTINGS = {
+    'TITLE': 'bUkS · Estadísticas y Progreso',
+    'VERSION': '0.1.0',
+    # La documentación es pública.
+    'SERVE_AUTHENTICATION': [],
 }

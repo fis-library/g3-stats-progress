@@ -6,6 +6,9 @@ from src.common.serializers import HealthResponseSerializer
 
 
 class HealthView(APIView):
+    # Docker y el gateway la consultan sin token.
+    authentication_classes = []
+    permission_classes = []
 
     @extend_schema(responses={200: HealthResponseSerializer})
     def get(self, request):

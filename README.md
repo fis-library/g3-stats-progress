@@ -17,7 +17,7 @@ Construido con Django, Django REST Framework y MongoDB. La API expone una vista 
 
 La API está preparada para integrar MongoDB, pero las vistas de estadísticas y progreso usan actualmente archivos JSON de `src/common/data/` como datos de demostración.
 
-Por este motivo, `POST`, `PATCH` y `DELETE` devuelven respuestas simuladas y no modifican una base de datos persistente. La autenticación y la lógica de persistencia están pendientes de implementación.
+Por este motivo, `POST`, `PATCH` y `DELETE` devuelven respuestas simuladas y no modifican una base de datos persistente. La lógica de persistencia está pendiente de implementación.
 
 ## Requisitos
 
@@ -116,12 +116,15 @@ Todos los endpoints se encuentran bajo `/api/v1/stats-progress/`.
 
 El valor predeterminado de `period` es `general`.
 
+Todas las rutas, salvo `health/` y la documentación, piden `Authorization: Bearer <token>` con el JWT de Auth.
+Con `ENV=local` también vale `Bearer dummy-<userId>`. Sin un token válido responden 401.
+
 Ejemplos:
 
 ```bash
 curl http://localhost:8000/api/v1/stats-progress/health/
-curl "http://localhost:8000/api/v1/stats-progress/statistics/?period=year"
-curl http://localhost:8000/api/v1/stats-progress/progress/
+curl -H "Authorization: Bearer dummy-ana" "http://localhost:8000/api/v1/stats-progress/statistics/?period=year"
+curl -H "Authorization: Bearer dummy-ana" http://localhost:8000/api/v1/stats-progress/progress/
 ```
 
 ## Documentación de OpenAPI

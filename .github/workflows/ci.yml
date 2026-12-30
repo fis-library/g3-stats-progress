@@ -17,7 +17,7 @@ jobs:
       push-image: ${{ github.event_name == 'push' }}
       mongo-version: 8
       python-version: 3.13
-      in-process-command: ""
+      in-process-command: python manage.py test
       out-of-process-command: ""
       health-url: http://localhost:8000/api/v1/stats-progress/health
       lint-command: ""
