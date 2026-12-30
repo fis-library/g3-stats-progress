@@ -7,7 +7,7 @@ def generate_id() -> str:
     return str(uuid4())
 
 def current_datetime() -> str:
-    return datetime.now(UTC).isoformat()
+    return datetime.now(UTC).isoformat(timespec="milliseconds").replace("+00:00", "Z")
 
 @dataclass(frozen=True)
 class Envelope:
