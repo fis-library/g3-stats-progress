@@ -17,15 +17,15 @@ class BookInfo(EmbeddedModel):
     year = models.IntegerField(null=True)
     cover = models.URLField(null=True)
     genres = ArrayField(models.CharField(max_length=50), default=list)
-    total_pages = models.IntegerField(null=True)
+    total_pages = models.PositiveIntegerField(null=True)
 
 class ReadingSession(EmbeddedModel):
-    pages_delta = models.IntegerField()
+    pages_delta = models.PositiveIntegerField()
     date = models.DateField(default=date.today)
 
 class Progress(models.Model):
     user_id = ObjectIdField(db_index=True)
-    current_page = models.IntegerField()
+    current_page = models.PositiveIntegerField(default=0)
     started_at = models.DateTimeField(auto_now_add=True)
     last_update = models.DateTimeField(auto_now=True)
     completed_at = models.DateTimeField(null = True)
