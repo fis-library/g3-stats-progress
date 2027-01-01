@@ -1,6 +1,9 @@
 from datetime import date
+from typing import ClassVar
 
 from django.db import models
+from django.db.models import Q
+from django_mongodb_backend.constraints import EmbeddedFieldUniqueConstraint
 from django_mongodb_backend.fields import (
     ArrayField,
     EmbeddedModelArrayField,
@@ -8,6 +11,8 @@ from django_mongodb_backend.fields import (
     ObjectIdField,
 )
 from django_mongodb_backend.models import EmbeddedModel
+
+from src.progress.constraints import ActiveProgressConstraint
 
 
 class BookInfo(EmbeddedModel):
@@ -32,3 +37,11 @@ class Progress(models.Model):
     book_info = EmbeddedModelField(BookInfo)
     read_sessions = EmbeddedModelArrayField(ReadingSession, default=list)
 
+    class Meta:
+        constraints = [
+            ActiveProgressConstraint(
+                fields=["user_id", "book_info.book_id"],
+                condition=Q(completed_at__isnull=True),
+                name="unique_active_book_progress_per_user",
+            )
+        ]
