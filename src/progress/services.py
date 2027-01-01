@@ -7,10 +7,11 @@ from django.db.models import QuerySet
 from django.shortcuts import get_object_or_404
 from django_mongodb_backend import transaction
 
-from src.common.exceptions import UnprocesableEntity
+from src.common.exceptions import Conflict, UnprocesableEntity
 from src.common.utils import DATA_DIR
 from src.messaging.envelope import Envelope
 from src.messaging.publisher import publish
+from src.progress.dtos import CreateProgressDTO
 from src.progress.models import Progress
 
 logger = logging.getLogger(__name__)
@@ -31,6 +32,19 @@ class ProgressService:
         progress: Progress = get_object_or_404(Progress,pk=progress_id, user_id=user_id)
 
         return progress
+
+    def create(self, user_id: ObjectId, new_progress: CreateProgressDTO):
+
+        with transaction.atomic():
+            already_in_progress = Progress.objects.filter(user_id=user_id, book_info__book_id=new_progress.book_info.book_id, completed_at__isnull = True)
+            
+            if already_in_progress:
+                raise Conflict("No puedes tener dos progresos simultáneos del mismo libro")
+            
+            progress = Progress.objects.create(user_id=user_id, book_info = new_progress.book_info)
+        
+        return progress
+
 
     def update_progress(self, user_id: ObjectId, progress_id: ObjectId, new_page: int):
         with transaction.atomic():

@@ -31,20 +31,19 @@ class ProgressView(APIView):
         
         return Response(data=res)
     
-    @extend_schema(responses={201: dict})
+    @extend_schema(responses={201:ProgressSerializer})
     def post(self, request: Request):
 
-        mock_progress =   {
-            "_id": "675a00000000000000000005",
-            "userId": "user_003",
-            "bookInfo": request.data,
-            "currentPage": 35,
-            "startedAt": "2026-11-15T10:30:00.000Z",
-            "lastUpdated": "2026-12-10T16:45:00.000Z",
-            "completedAt": None
-        }
-        
-        return Response(data= mock_progress, status=HTTP_201_CREATED)
+        user_id: ObjectId = self.object_id_serializer.run_validation(request.user.id)
+        serializer = ProgressSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        print(serializer.validated_data.get("current_page"))
+        progress: CreateProgressDTO = CreateProgressDTO(**serializer.validated_data)
+
+        progress = self.progress_service.create(user_id, progress)
+
+        serialized_progress = ProgressSerializer(progress).data
+        return Response(data= serialized_progress, status=HTTP_201_CREATED)
 
 
 class DetailProgressView(APIView):
@@ -52,19 +51,23 @@ class DetailProgressView(APIView):
         super().__init__(**kwargs)
         self.progress = None
         self.progress_service = ProgressService()
+        self.object_id_serializer = ObjectIdField()
         with open(DATA_DIR / "progress.json", mode="r", encoding="utf-8") as archivo:
             self.progress = json.load(archivo)[0]
     
-    def get(self, request: Request, progress_id: str):
+    def get(self, request: Request, progress_id: ObjectId):
         return Response(self.progress)
 
-    def patch(self, request: Request, progress_id:str):
+    def patch(self, request: Request, progress_id:ObjectId):
 
-        progress = self.progress_service.update_progress(request.data.get("currentPage"), progress_id) 
+        progress = self.progress_service.update_progress_example(request.data.get("currentPage"), progress_id) 
         
         return Response(progress)
 
-    def delete(self, request: Request, progress_id):
+    def delete(self, request: Request, progress_id:ObjectId):
+
+        user_id: ObjectId = self.object_id_serializer.run_validation(request.user.id)
+        self.progress_service.delete(user_id=user_id, progress_id=progress_id)
 
         return Response(status=HTTP_204_NO_CONTENT)
 
