@@ -1,11 +1,15 @@
 import json
 
+from bson import ObjectId
+from django_mongodb_extensions.rest_framework import ObjectIdField
 from drf_spectacular.utils import extend_schema
 from rest_framework.request import Request
 from rest_framework.status import HTTP_201_CREATED, HTTP_204_NO_CONTENT
 from rest_framework.views import APIView, Response
 
 from src.common.utils import DATA_DIR
+from src.progress.dtos import CreateProgressDTO
+from src.progress.serializers import ProgressSerializer
 from src.progress.services import ProgressService
 
 #TODO Autentication and logic
@@ -14,13 +18,18 @@ class ProgressView(APIView):
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
-        self.books = None
-        with open(DATA_DIR / "progress.json", mode="r", encoding="utf-8") as archivo:
-            self.books = json.load(archivo)
+        self.progress_service = ProgressService()
+        self.object_id_serializer = ObjectIdField()
 
-    def get(self, request):
+    @extend_schema(responses={200:ProgressSerializer(many=True)})
+    def get(self, request: Request):
+        user_id: ObjectId = self.object_id_serializer.run_validation(request.user.id)
+
+        user_progresses = self.progress_service.get_user_progress(user_id)
+
+        res = ProgressSerializer(user_progresses, many=True).data
         
-        return Response(self.books)
+        return Response(data=res)
     
     @extend_schema(responses={201: dict})
     def post(self, request: Request):
