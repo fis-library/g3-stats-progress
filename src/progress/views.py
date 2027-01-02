@@ -1,5 +1,3 @@
-import json
-
 from bson import ObjectId
 from django_mongodb_extensions.rest_framework import ObjectIdField
 from drf_spectacular.utils import extend_schema
@@ -7,12 +5,14 @@ from rest_framework.request import Request
 from rest_framework.status import HTTP_201_CREATED, HTTP_204_NO_CONTENT
 from rest_framework.views import APIView, Response
 
-from src.common.utils import DATA_DIR
-from src.progress.dtos import CreateProgressDTO
-from src.progress.serializers import ProgressSerializer
+from src.progress.models import BookInfo
+from src.progress.serializers import (
+    CreateProgressSerializer,
+    ProgressSerializer,
+    UpdateProgressSerializer,
+)
 from src.progress.services import ProgressService
 
-#TODO Autentication and logic
 
 class ProgressView(APIView):
 
@@ -31,16 +31,15 @@ class ProgressView(APIView):
         
         return Response(data=res)
     
-    @extend_schema(responses={201:ProgressSerializer})
+    @extend_schema(responses={201:ProgressSerializer}, request=CreateProgressSerializer)
     def post(self, request: Request):
 
         user_id: ObjectId = self.object_id_serializer.run_validation(request.user.id)
-        serializer = ProgressSerializer(data=request.data)
+        serializer = CreateProgressSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
-        print(serializer.validated_data.get("current_page"))
-        progress: CreateProgressDTO = CreateProgressDTO(**serializer.validated_data)
+        progress_book_info: BookInfo = serializer.validated_data["book_info"]
 
-        progress = self.progress_service.create(user_id, progress)
+        progress = self.progress_service.create(user_id, progress_book_info)
 
         serialized_progress = ProgressSerializer(progress).data
         return Response(data= serialized_progress, status=HTTP_201_CREATED)
@@ -49,20 +48,28 @@ class ProgressView(APIView):
 class DetailProgressView(APIView):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
-        self.progress = None
         self.progress_service = ProgressService()
         self.object_id_serializer = ObjectIdField()
-        with open(DATA_DIR / "progress.json", mode="r", encoding="utf-8") as archivo:
-            self.progress = json.load(archivo)[0]
-    
-    def get(self, request: Request, progress_id: ObjectId):
-        return Response(self.progress)
 
+    @extend_schema(responses={200:ProgressSerializer})
+    def get(self, request: Request, progress_id: ObjectId):
+
+        user_id: ObjectId = self.object_id_serializer.run_validation(request.user.id)
+
+        progress = self.progress_service.get_by_id(user_id=user_id, progress_id=progress_id)
+
+        return Response(ProgressSerializer(progress).data)
+
+    @extend_schema(request=UpdateProgressSerializer, responses={200:ProgressSerializer})
     def patch(self, request: Request, progress_id:ObjectId):
 
-        progress = self.progress_service.update_progress_example(request.data.get("currentPage"), progress_id) 
+        user_id: ObjectId = self.object_id_serializer.run_validation(request.user.id)
+        new_page = UpdateProgressSerializer(data=request.data)
+        new_page.is_valid(raise_exception=True)
+
+        progress = self.progress_service.update(user_id=user_id,progress_id=progress_id,new_page=new_page.validated_data.get("current_page")) 
         
-        return Response(progress)
+        return Response(ProgressSerializer(progress).data)
 
     def delete(self, request: Request, progress_id:ObjectId):
 

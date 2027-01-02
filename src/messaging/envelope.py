@@ -2,12 +2,14 @@ from dataclasses import asdict, dataclass, field, fields
 from datetime import UTC, datetime
 from uuid import uuid4
 
+from src.common.utils import format_datetime_to_convention
+
 
 def generate_id() -> str:
     return str(uuid4())
 
 def current_datetime() -> str:
-    return datetime.now(UTC).isoformat(timespec="milliseconds").replace("+00:00", "Z")
+    return format_datetime_to_convention(datetime.now(UTC))
 
 @dataclass(frozen=True)
 class Envelope:

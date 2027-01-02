@@ -26,3 +26,9 @@ class ProgressSerializer(MongoModelSerializer):
         model = Progress
         exclude = ["read_sessions"]
         read_only_fields = ["id",  "user_id", "started_at", "last_update", "completed_at"]
+
+class UpdateProgressSerializer(serializers.Serializer):
+    current_page = serializers.IntegerField(min_value=1)
+
+class CreateProgressSerializer(serializers.Serializer):
+    book_info = BookInfoSerializer()
