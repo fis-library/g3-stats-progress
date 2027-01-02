@@ -1,3 +1,4 @@
+from datetime import datetime
 from pathlib import Path
 
 from bson import ObjectId
@@ -25,3 +26,6 @@ class ObjectIdConverter:
 
     def to_url(self, value: ObjectId | str) -> str:
         return str(value)
+
+def format_datetime_to_convention(dt: datetime) -> str:
+    return dt.isoformat(timespec="milliseconds").replace("+00:00", "Z")
